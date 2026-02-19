@@ -1,21 +1,22 @@
 services:
   - type: web
     name: n8n
-    env: docker
-    dockerImage: docker.io/n8nio/n8n
-    plan: starter
-    envVars:
-      - key: N8N_HOST
-        value: your-service-name.onrender.com
-      - key: N8N_PORT
-        value: 5678
-      - key: N8N_PROTOCOL
-        value: https
-      - key: WEBHOOK_URL
-        value: https://your-service-name.onrender.com/
-      - key: N8N_ENCRYPTION_KEY
-        generateValue: true
+    runtime: image
+    image:
+      url: docker.io/n8nio/n8n:latest
+    healthCheckPath: /healthz
     disk:
       name: n8n-data
       mountPath: /home/node/.n8n
-      sizeGB: 1
+      sizeGB: 5
+    envVars:
+      - key: N8N_HOST
+        sync: false
+      - key: N8N_PORT
+        value: "10000"
+      - key: N8N_PROTOCOL
+        value: https
+      - key: WEBHOOK_URL
+        sync: false
+      - key: N8N_ENCRYPTION_KEY
+        generateValue: true
